@@ -180,7 +180,7 @@ class Reader:
             if not dentry.d_inode:
                 continue
             inode = dentry.d_inode.dereference()
-            if not inode.is_reg:
+            if not inode.is_reg:  # a property in Volatility 2.28
                 continue
             info = self.obj("mqueue_inode_info", inode.vol.offset - self.mq_vfs_off)
             owner = int(info.notify_owner)

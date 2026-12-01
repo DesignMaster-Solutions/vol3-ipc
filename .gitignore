@@ -11,3 +11,4 @@ __pycache__/
 mutants/
 .mutmut-cache
 sample/work-*/
+*.bak
