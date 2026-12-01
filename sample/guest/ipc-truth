@@ -1,0 +1,6 @@
+#!/bin/sh
+# ipc-truth <label>: the kernel's own text for the IPC namespace of the caller (/proc/sysvipc/* and the
+# /dev/mqueue/<name> files), one TRUTH line each, the text after '|' exactly as read.
+for f in shm msg sem; do sed "s/^/TRUTH proc ns=$1 file=$f |/" /proc/sysvipc/$f; done
+for q in /dev/mqueue/*; do [ -e "$q" ] || continue; printf 'TRUTH mqfile ns=%s name=%s |' "$1" "${q##*/}"; cat "$q"; done
+echo "TRUTH nsinode ns=$1 $(readlink /proc/self/ns/ipc)"

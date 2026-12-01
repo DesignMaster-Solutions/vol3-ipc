@@ -1,0 +1,116 @@
+GUEST_BOOTED 5.10.0-32-cloud-amd64
+TRUTH shm role=ipc-shm pid=75 ns=ipc:[4026531839] label=A key=0x1a2b3c01 id=0 size=8192 payload=init.shm.A
+TRUTH shm role=ipc-shm pid=75 ns=ipc:[4026531839] label=B key=0x1a2b3c02 id=1 size=12388 payload=init.shm.B
+TRUTH shm role=ipc-shm pid=75 ns=ipc:[4026531839] label=C key=0x1a2b3c03 id=2 size=4096 payload=init.shm.C
+TRUTH shmrmid role=ipc-shm id=2 attached=1
+TRUTH done role=ipc-shm pid=75
+TRUTH msgq role=ipc-msg pid=77 ns=ipc:[4026531839] queue=Q1 key=0x1a2b3c11 id=0
+TRUTH msg role=ipc-msg pid=77 ns=ipc:[4026531839] queue=Q1 id=0 n=0 type=1 size=40 payload=init.msg.Q1.0
+TRUTH msg role=ipc-msg pid=77 ns=ipc:[4026531839] queue=Q1 id=0 n=1 type=2 size=64 payload=init.msg.Q1.1
+TRUTH msg role=ipc-msg pid=77 ns=ipc:[4026531839] queue=Q1 id=0 n=2 type=1 size=200 payload=init.msg.Q1.2
+TRUTH msgrcv role=ipc-msg queue=Q1 id=0 type=2 size=64 gone=1
+TRUTH msgq role=ipc-msg pid=77 ns=ipc:[4026531839] queue=Q2 key=0x1a2b3c12 id=1
+TRUTH msg role=ipc-msg pid=77 ns=ipc:[4026531839] queue=Q2 id=1 n=0 type=7 size=6000 payload=init.msg.Q2.0
+TRUTH msg role=ipc-msg pid=77 ns=ipc:[4026531839] queue=Q2 id=1 n=1 type=3 size=8192 payload=init.msg.Q2.1
+TRUTH msg role=ipc-msg pid=77 ns=ipc:[4026531839] queue=Q2 id=1 n=2 type=7 size=100 payload=init.msg.Q2.2
+TRUTH done role=ipc-msg pid=77
+TRUTH sem role=ipc-sem pid=79 ns=ipc:[4026531839] key=0x1a2b3c21 id=0 nsems=3 vals=1,5,43 pids=79,79,79
+TRUTH sem role=ipc-sem pid=79 ns=ipc:[4026531839] key=0x00000000 id=1 nsems=1 vals=7 pids=79
+TRUTH done role=ipc-sem pid=79
+TRUTH mq role=ipc-mq pid=81 ns=ipc:[4026531839] queue=jobs maxmsg=8 msgsize=256
+TRUTH mqmsg role=ipc-mq pid=81 ns=ipc:[4026531839] queue=jobs n=0 prio=1 size=30 payload=init.mq.jobs.0
+TRUTH mqmsg role=ipc-mq pid=81 ns=ipc:[4026531839] queue=jobs n=1 prio=9 size=50 payload=init.mq.jobs.1
+TRUTH mqmsg role=ipc-mq pid=81 ns=ipc:[4026531839] queue=jobs n=2 prio=5 size=70 payload=init.mq.jobs.2
+TRUTH mqmsg role=ipc-mq pid=81 ns=ipc:[4026531839] queue=jobs n=3 prio=5 size=90 payload=init.mq.jobs.3
+TRUTH mq role=ipc-mq pid=81 ns=ipc:[4026531839] queue=bulk maxmsg=2 msgsize=8192
+TRUTH mqmsg role=ipc-mq pid=81 ns=ipc:[4026531839] queue=bulk n=0 prio=0 size=5000 payload=init.mq.bulk.0
+TRUTH mq role=ipc-mq pid=81 ns=ipc:[4026531839] queue=idle maxmsg=4 msgsize=128
+TRUTH mqnotify role=ipc-mq pid=81 queue=idle notify=0 signo=12
+TRUTH done role=ipc-mq pid=81
+TRUTH shm role=ipc-ns2 pid=83 ns=ipc:[4026532117] label=A key=0x1a2b3c01 id=0 size=8192 payload=ns2.shm.A
+TRUTH msgq role=ipc-ns2 pid=83 ns=ipc:[4026532117] queue=Q1 key=0x1a2b3c11 id=0
+TRUTH msg role=ipc-ns2 pid=83 ns=ipc:[4026532117] queue=Q1 id=0 n=0 type=5 size=300 payload=ns2.msg.Q1.0
+TRUTH mq role=ipc-ns2 pid=83 ns=ipc:[4026532117] queue=jobs maxmsg=8 msgsize=256
+TRUTH mqmsg role=ipc-ns2 pid=83 ns=ipc:[4026532117] queue=jobs n=0 prio=3 size=120 payload=ns2.mq.jobs.0
+TRUTH done role=ipc-ns2 pid=83
+PID   PPID  USER     STAT COMMAND          COMMAND
+    1     0 root     S    init             {init} /bin/sh /init
+    2     0 root     SW   kthreadd         [kthreadd]
+    3     2 root     IW<  rcu_gp           [rcu_gp]
+    4     2 root     IW<  rcu_par_gp       [rcu_par_gp]
+    5     2 root     IW   kworker/0:0-eve  [kworker/0:0-eve]
+    6     2 root     IW<  kworker/0:0H-ev  [kworker/0:0H-ev]
+    7     2 root     IW   kworker/u2:0-ev  [kworker/u2:0-ev]
+    8     2 root     IW<  mm_percpu_wq     [mm_percpu_wq]
+    9     2 root     SW   rcu_tasks_rude_  [rcu_tasks_rude_]
+   10     2 root     SW   rcu_tasks_trace  [rcu_tasks_trace]
+   11     2 root     SW   ksoftirqd/0      [ksoftirqd/0]
+   12     2 root     IW   rcu_sched        [rcu_sched]
+   13     2 root     SW   migration/0      [migration/0]
+   14     2 root     IW   kworker/0:1-eve  [kworker/0:1-eve]
+   15     2 root     SW   cpuhp/0          [cpuhp/0]
+   17     2 root     SW   kdevtmpfs        [kdevtmpfs]
+   18     2 root     IW<  netns            [netns]
+   19     2 root     SW   kauditd          [kauditd]
+   20     2 root     SW   khungtaskd       [khungtaskd]
+   21     2 root     SW   oom_reaper       [oom_reaper]
+   22     2 root     IW<  writeback        [writeback]
+   23     2 root     SW   kcompactd0       [kcompactd0]
+   24     2 root     SWN  ksmd             [ksmd]
+   43     2 root     IW<  kintegrityd      [kintegrityd]
+   44     2 root     IW<  kblockd          [kblockd]
+   45     2 root     IW<  blkcg_punt_bio   [blkcg_punt_bio]
+   46     2 root     IW<  kworker/0:1H     [kworker/0:1H]
+   47     2 root     SW   kswapd0          [kswapd0]
+   48     2 root     IW<  kthrotld         [kthrotld]
+   49     2 root     IW<  acpi_thermal_pm  [acpi_thermal_pm]
+   50     2 root     IW<  nvme-wq          [nvme-wq]
+   51     2 root     IW<  nvme-reset-wq    [nvme-reset-wq]
+   52     2 root     IW<  nvme-delete-wq   [nvme-delete-wq]
+   53     2 root     IW<  ipv6_addrconf    [ipv6_addrconf]
+   54     2 root     IW   kworker/u2:1     [kworker/u2:1]
+   63     2 root     IW<  kstrp            [kstrp]
+   68     2 root     IW<  kworker/u3:0     [kworker/u3:0]
+   75     1 root     S    ipc-shm          /usr/local/bin/ipc-shm
+   81     1 root     S    ipc-mq           /usr/local/bin/ipc-mq
+   83     1 root     S    ipc-ns2          /usr/local/bin/ipc-ns2
+   85     1 root     R    ps               ps -o pid,ppid,user,stat,comm,args
+TRUTH proc ns=init file=shm |       key      shmid perms                  size  cpid  lpid nattch   uid   gid  cuid  cgid      atime      dtime      ctime                   rss                  swap
+TRUTH proc ns=init file=shm | 439041025          0   640                  8192    75    75      1     0     0     0     0 1796113205          0 1796113205                  8192                     0
+TRUTH proc ns=init file=shm | 439041026          1   600                 12388    75    75      1     0     0     0     0 1796113205          0 1796113205                  8192                     0
+TRUTH proc ns=init file=shm |         0          2  1640                  4096    75    75      1     0     0     0     0 1796113205          0 1796113205                  4096                     0
+TRUTH proc ns=init file=msg |       key      msqid perms      cbytes       qnum lspid lrpid   uid   gid  cuid  cgid      stime      rtime      ctime
+TRUTH proc ns=init file=msg | 439041041          0   640         240          2    77    77     0     0     0     0 1796113207 1796113207 1796113207
+TRUTH proc ns=init file=msg | 439041042          1   600       14292          3    77     0     0     0     0     0 1796113207          0 1796113207
+TRUTH proc ns=init file=sem |       key      semid perms      nsems   uid   gid  cuid  cgid      otime      ctime
+TRUTH proc ns=init file=sem | 439041057          0   660          3     0     0     0     0 1796113208 1796113208
+TRUTH proc ns=init file=sem |         0          1   600          1     0     0     0     0          0 1796113208
+TRUTH mqfile ns=init name=bulk |QSIZE:5000       NOTIFY:0     SIGNO:0     NOTIFY_PID:0     
+TRUTH mqfile ns=init name=idle |QSIZE:0          NOTIFY:0     SIGNO:12    NOTIFY_PID:81    
+TRUTH mqfile ns=init name=jobs |QSIZE:240        NOTIFY:0     SIGNO:0     NOTIFY_PID:0     
+TRUTH nsinode ns=init ipc:[4026531839]
+TRUTH proc ns=ns2 file=shm |       key      shmid perms                  size  cpid  lpid nattch   uid   gid  cuid  cgid      atime      dtime      ctime                   rss                  swap
+TRUTH proc ns=ns2 file=shm | 439041025          0   640                  8192    83    83      1     0     0     0     0 1796113211          0 1796113211                  8192                     0
+TRUTH proc ns=ns2 file=msg |       key      msqid perms      cbytes       qnum lspid lrpid   uid   gid  cuid  cgid      stime      rtime      ctime
+TRUTH proc ns=ns2 file=msg | 439041041          0   640         300          1    83     0     0     0     0     0 1796113211          0 1796113211
+TRUTH proc ns=ns2 file=sem |       key      semid perms      nsems   uid   gid  cuid  cgid      otime      ctime
+TRUTH mqfile ns=ns2 name=jobs |QSIZE:120        NOTIFY:0     SIGNO:0     NOTIFY_PID:0     
+TRUTH nsinode ns=ns2 ipc:[4026532117]
+TRUTH sha256 01b4f37677b970d4330adc142665ba5f17a5f710b2eced58ae06671640502143  init.mq.bulk.0
+TRUTH sha256 54ad13115e7a41d9a8ab0ee8bb3396bb603f0356d6dbc7406e7ed9c310eed192  init.mq.jobs.0
+TRUTH sha256 25066d126425fc94225aae977883d4123d502a501d35767847c3571a8eb5d64b  init.mq.jobs.1
+TRUTH sha256 ffa60aba9b1843495c5b1cc268df3b13f1ba7731cf5e721b348769bfc8096dff  init.mq.jobs.2
+TRUTH sha256 b54c273df2a1896429ae22340502ada82214a3e36c374dbaae7f339c016a1307  init.mq.jobs.3
+TRUTH sha256 62d6d97d8c47a7ed3c8003fd604fa96d398df6948f3d3fd863b031150d58e657  init.msg.Q1.0
+TRUTH sha256 3d542a52ca140e701a64e8f223b923e2edbf204cd50e1536bb96c477122eb373  init.msg.Q1.1
+TRUTH sha256 30721493324daf9327a59d3d73e2fca5c3e07589c66afb32842fdb7f0bf3c7f0  init.msg.Q1.2
+TRUTH sha256 b3af4ea72b075672550ee0ba2624bbf41fc47b8b6c3512f858e797d5ee155433  init.msg.Q2.0
+TRUTH sha256 ab40ceb7014c298457286f408ea4ef4fab66285f561d293f958ba52a6e86f73b  init.msg.Q2.1
+TRUTH sha256 7637d2b89f171f78873de39f6efd916c60e82911fcc8c6959564b42d9467fa96  init.msg.Q2.2
+TRUTH sha256 8a073f0efd4e16e7138729d3d8b12c8adf508088a53590c8d4b8b293ad76c606  init.shm.A
+TRUTH sha256 5f9c9339da18a42f80984426d1d5b452e72bb9bf0979e65507cd0b5c4c211ff3  init.shm.B
+TRUTH sha256 61dce855fe69a4afb1867af9b2601fb638c9277596fdb643143745e0c065c463  init.shm.C
+TRUTH sha256 261af1ff57f801220d8ddf526541d134cf6f90b33489fe10a4c8d364a21a2ade  ns2.mq.jobs.0
+TRUTH sha256 d1c67cc73c56dfd87b20ed7878723fbe50f3407920edd261a01519034e64441a  ns2.msg.Q1.0
+TRUTH sha256 3b4299323d4970466c760d23ce637d75988ce42c1fc61d5718fd2ee618528330  ns2.shm.A
+GUEST_READY_FOR_DUMP

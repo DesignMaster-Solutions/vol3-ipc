@@ -1,0 +1,25 @@
+#!/bin/sh
+# PID 1 of the sample guest: build a known population of System V IPC objects and POSIX message queues in the
+# initial IPC namespace and in a second one, print the truth (/proc/sysvipc/* and /dev/mqueue/* as each namespace
+# sees them, the sha256 of every payload, ps), then idle.
+mount -t proc proc /proc
+mount -t sysfs sys /sys
+mount -t devtmpfs dev /dev 2>/dev/null
+mkdir -p /dev/mqueue /run/payload
+mount -t mqueue mqueue /dev/mqueue
+exec > /dev/console 2>&1
+echo "GUEST_BOOTED $(uname -r)"
+
+B=/usr/local/bin
+$B/ipc-shm & sleep 2
+$B/ipc-msg; sleep 1
+$B/ipc-sem; sleep 1
+$B/ipc-mq & sleep 2
+$B/ipc-ns2 & sleep 2
+
+ps -o pid,ppid,user,stat,comm,args
+$B/ipc-truth init
+nsenter -t "$(pidof ipc-ns2)" -i -m $B/ipc-truth ns2
+(cd /run/payload && sha256sum * | sed 's/^/TRUTH sha256 /')
+echo "GUEST_READY_FOR_DUMP"
+while true; do sleep 3600; done
