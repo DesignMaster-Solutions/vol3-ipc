@@ -20,10 +20,14 @@ def test_ipcs_is_the_proc_sysvipc_text_of_each_namespace(plugin, name):
 def test_files_is_the_dev_mqueue_text_of_each_queue():
     _, mq = native_truth()
     inum = ns_inum()
-    got = {(label, r["Name"]): r["Text"] for r in vol("linux.ipc.PosixMqueue", "--files")
+    rows = vol("linux.ipc.PosixMqueue", "--files")
+    got = {(label, r["Name"]): r["Text"] for r in rows
            for label in inum if inum[label] == r["NS"]}
     assert got == mq
     assert len(mq) == 4
+    for label, n in inum.items():  # in the order ls /dev/mqueue prints them, as the guest read them
+        assert [r["Name"] for r in rows if r["NS"] == n] == [
+            name for (lb, name) in mq if lb == label]
 
 
 def test_pid_option_keeps_only_that_namespace():

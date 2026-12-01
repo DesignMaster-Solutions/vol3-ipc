@@ -79,7 +79,14 @@ Tests that pass on the first run prove little, so two checks make them fail on p
 
 - `tests/sabotage.py`: 24 defects planted one at a time in `ipc.py` and `ipc_lib.py` (wrong pid field, wrong offset
   or stride, segments read without skipping their header, the second segment never followed, priorities in tree
-  order, names in dcache order, `--pid` ignored, a different `printf` width, ...). SABOTAGE_RESULTS
+  order, names in dcache order, `--pid` ignored, a different `printf` width, ...). Full run on each of the three kernels (logs identical in verdicts): 16 of the 17 non-equivalent sabotages caught,
+  7 equivalent on these samples, 1 missed: listing the POSIX queues in dcache order instead of `ls` order, because
+  `test_files...` compared a dict. The test now also checks the order, and that sabotage was then caught on 6.1.
+  One of the "equivalent" ones (dropping shm holes) turned out to be a no-op edit and was replaced by "holes not
+  zeroed", caught on 6.1. The 6 remaining equivalents are real limits of the sample, not of the tests: creator and
+  last pid are the same process; there is no swap; there is a single pid namespace (two sabotages of the pid
+  view); every object is owned by root (cuid = uid); every key is positive (the unsigned-key sabotage is caught by
+  `test_lib.py` instead).
 - `tests/run_mutmut.sh` (mutmut 3.8.1 on `ipc_lib.py`): 263 mutants killed and 5 timeouts (endless loops in the
   list walk and message chunking, detected) on the first run. Of the 5 survivors, two were real gaps, now covered by
   asserts seen failing against the mutant first: `pid_nr_ns` with fewer `numbers[]` than its level, and the default

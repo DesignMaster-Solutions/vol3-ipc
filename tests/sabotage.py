@@ -44,7 +44,7 @@ SABOTAGES = [
     ("mqueue signo shown without a signal notification", LIB,
      "signo = sigev_signo if notify_owner and sigev_notify == SIGEV_SIGNAL else 0", "signo = 0"),
     ("first message chunk of a whole page", LIB, "first, seg = page - header_size", "first, seg = page"),
-    ("shm holes dropped", LIB, "            missing.append(i)\n", "            missing.append(i)\n            continue\n"),
+    ("shm holes not zeroed", LIB, "buf = bytearray(n * page)", "buf = bytearray(b\"\\xff\" * (n * page))"),
 ]
 
 
